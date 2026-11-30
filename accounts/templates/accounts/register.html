@@ -1,0 +1,196 @@
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro‘yxatdan o‘tish | SHOPUZ</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #101828, #1d4ed8);
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 25px;
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7b8495;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        form p {
+            margin-bottom: 17px;
+        }
+
+        form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 7px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d0d5dd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        form input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .helptext {
+            display: block;
+            color: #858d9b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        form ul {
+            color: #858d9b;
+            font-size: 12px;
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 13px;
+            margin: 6px 0;
+            padding-left: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #667085;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="logo">SHOPUZ</div>
+
+        <h1>Hisob yaratish</h1>
+        <p class="subtitle">
+            SHOPUZ oilasiga qo‘shiling!
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Ro‘yxatdan o‘tish
+            </button>
+        </form>
+
+        <div class="login-link">
+            Hisobingiz bormi?
+            <a href="{% url 'login' %}">Kirish</a>
+        </div>
+
+        <a href="{% url 'product_list' %}" class="back-link">
+            ← Bosh sahifaga qaytish
+        </a>
+
+    </div>
+
+</body>
+</html>
+```

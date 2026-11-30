@@ -1,0 +1,17 @@
+# Maxfiy sozlamalar
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Django
+db.sqlite3
+staticfiles/
+
+# Media rasmlar
+media/

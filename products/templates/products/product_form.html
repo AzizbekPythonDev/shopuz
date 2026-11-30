@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yangi mahsulot | SHOPUZ</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b1120;
+            --panel: #111c30;
+            --input: #0b1528;
+            --border: #26354e;
+            --text: #e8eef9;
+            --muted: #91a2bc;
+            --blue: #4f8cff;
+            --blue-hover: #3475ee;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            height: 76px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 6%;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .page {
+            max-width: 1180px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #8eb5ff;
+            background: #172b4d;
+            border: 1px solid #294674;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(27px, 4vw, 36px);
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .form-card,
+        .side-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .form-card {
+            padding: 30px;
+        }
+
+        .card-heading {
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-heading h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .card-heading p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .fields p {
+            margin-bottom: 22px;
+        }
+
+        .fields label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #dce7f8;
+        }
+
+        .fields input:not([type="checkbox"]),
+        .fields select,
+        .fields textarea {
+            width: 100%;
+            padding: 13px 14px;
+            background: var(--input);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .fields input[type="file"] {
+            padding: 10px;
+        }
+
+        .fields input[type="file"]::file-selector-button {
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-right: 12px;
+            background: #203452;
+            color: white;
+            cursor: pointer;
+        }
+
+        .fields textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .fields input:focus,
+        .fields select:focus,
+        .fields textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(79, 140, 255, .13);
+        }
+
+        .fields input[type="checkbox"] {
+            accent-color: var(--blue);
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .fields .helptext {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .errorlist {
+            color: #ff9a9a;
+            font-size: 13px;
+            list-style: none;
+            margin: 8px 0;
+        }
+
+        .error-box {
+            background: #3b1720;
+            color: #ffc5cd;
+            border: 1px solid #7c293a;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 22px;
+            margin-top: 5px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 45px;
+            padding: 12px 19px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            border-color: var(--border);
+            color: var(--muted);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: #1b2a41;
+            color: white;
+        }
+
+        .side-card {
+            padding: 23px;
+            margin-bottom: 18px;
+        }
+
+        .side-card h3 {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .tip:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-icon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #1b3152;
+            font-size: 17px;
+        }
+
+        .tip strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .tip p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            background: #0d192c;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #71819a;
+            font-size: 12px;
+            padding: 30px 15px;
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+                gap: 16px;
+            }
+
+            .side-card {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                height: 65px;
+                padding: 0 17px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .page {
+                margin: 30px auto;
+                padding: 0 13px;
+            }
+
+            .form-card {
+                padding: 20px 16px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'product_list' %}" class="logo">
+                SHOP<span>UZ</span>
+            </a>
+
+            <a href="{% url 'product_list' %}" class="back-link">
+                ← Do‘konga qaytish
+            </a>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <div class="page-heading">
+            <span class="eyebrow">DO‘KON BOSHQARUVI</span>
+            <h1>Yangi mahsulot yarating</h1>
+            <p>
+                Mahsulotingiz haqidagi ma’lumotlarni kiriting va
+                uni SHOPUZ do‘koniga qo‘shing.
+            </p>
+        </div>
+
+        <div class="layout">
+
+            <section class="form-card">
+
+                <div class="card-heading">
+                    <h2>Mahsulot ma’lumotlari</h2>
+                    <p>Barcha kerakli maydonlarni to‘ldiring.</p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="error-box">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="fields">
+                        {{ form.as_p }}
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">
+                            ✓ &nbsp; Mahsulotni saqlash
+                        </button>
+
+                        <a href="{% url 'product_list' %}"
+                           class="btn btn-secondary">
+                            Bekor qilish
+                        </a>
+                    </div>
+                </form>
+
+            </section>
+
+            <aside class="sidebar">
+
+                <section class="side-card">
+                    <h3>💡 Foydali maslahatlar</h3>
+
+                    <div class="tip">
+                        <div class="tip-icon">📸</div>
+                        <div>
+                            <strong>Sifatli rasm</strong>
+                            <p>Mahsulotning aniq va yorug‘ joyda olingan rasmini tanlang.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-icon">✍️</div>
+                        <div>
+                            <strong>Tushunarli nom</strong>
+                            <p>Mahsulot nomini qisqa va aniq yozing.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-icon">💰</div>
+                        <div>
+                            <strong>To‘g‘ri narx</strong>
+                            <p>Narx maydoniga mahsulot qiymatini raqam bilan kiriting.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-icon">📦</div>
+                        <div>
+                            <strong>Ombor miqdori</strong>
+                            <p>Sotuvda mavjud mahsulotlar sonini kiriting.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="side-card">
+                    <h3>ℹ️ Eslatma</h3>
+                    <div class="note">
+                        Mahsulotni saqlashdan oldin ma’lumotlarni tekshiring.
+                        Saqlangandan keyin mahsulotlar ro‘yxatiga qaytasiz.
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © SHOPUZ — Onlayn savdo platformasi
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mahsulotlar | SHOPUZ</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #0f172a;
+            padding: 20px;
+            color: white;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .welcome {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 11px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            filter: brightness(0.92);
+            transform: translateY(-1px);
+        }
+
+        .button-green {
+            background: #15803d;
+        }
+
+        .button-edit {
+            background: #d97706;
+        }
+
+        .button-delete {
+            background: #dc2626;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+        }
+
+        .image-box {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        .no-image {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 18px;
+        }
+
+        .category {
+            display: inline-block;
+            align-self: flex-start;
+            margin-bottom: 12px;
+            padding: 6px 9px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .product-name {
+            font-size: 19px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 800;
+            color: #15803d;
+            margin-top: auto;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .stock {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .product-actions .button {
+            flex: 1;
+        }
+
+        .empty-state {
+            padding: 55px 20px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+        }
+
+        .empty-state h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            padding: 35px 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 25px;
+                padding: 0 13px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-box {
+                height: 240px;
+            }
+
+            .nav-content {
+                align-items: flex-start;
+            }
+
+            .nav-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-content">
+
+        <a href="{% url 'product_list' %}" class="logo">
+            SHOP<span>UZ</span>
+        </a>
+
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <span class="welcome">
+                    Salom, {{ user.username }}!
+                </span>
+
+                <a href="{% url 'product_create' %}" class="button">
+                    + Mahsulot qo‘shish
+                </a>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="button button-green">
+                        Chiqish
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="button button-green">
+                    Tizimga kirish
+                </a>
+
+                <a href="{% url 'register' %}" class="button">
+                    Ro‘yxatdan o‘tish
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <h1>Mahsulotlar</h1>
+            <p>SHOPUZ do‘konidagi mahsulotlarni ko‘ring.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'product_create' %}" class="button">
+                + Yangi mahsulot
+            </a>
+        {% endif %}
+    </section>
+
+    {% if products %}
+        <div class="products-grid">
+
+            {% for product in products %}
+                <article class="product-card">
+
+                    <div class="image-box">
+                        {% if product.image %}
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.name }}"
+                                class="product-image"
+                            >
+                        {% else %}
+                            <span class="no-image">
+                                Rasm mavjud emas
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="category">
+                            {{ product.category.name }}
+                        </span>
+
+                        <h2 class="product-name">
+                            {{ product.name }}
+                        </h2>
+
+                        <p class="description">
+                            {{ product.description|truncatewords:18 }}
+                        </p>
+
+                        <p class="price">
+                            {{ product.price }} $
+                        </p>
+
+                        <p class="stock">
+                            Omborda: {{ product.stock_quantity }} dona
+                        </p>
+
+                        {% if user.is_authenticated and product.created_by_id == user.id %}
+                            <div class="product-actions">
+
+                                <a
+                                    href="{% url 'product_update' product.pk %}"
+                                    class="button button-edit"
+                                >
+                                    Tahrirlash
+                                </a>
+
+                                <a
+                                    href="{% url 'product_delete' product.pk %}"
+                                    class="button button-delete"
+                                >
+                                    O‘chirish
+                                </a>
+
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </article>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <section class="empty-state">
+            <h2>Hozircha mahsulotlar yo‘q</h2>
+            <p>Do‘konda hali hech qanday mahsulot mavjud emas.</p>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'product_create' %}" class="button">
+                    Birinchi mahsulotni qo‘shish
+                </a>
+            {% endif %}
+        </section>
+    {% endif %}
+
+</main>
+
+<footer>
+    © SHOPUZ — Onlayn do‘kon
+</footer>
+
+</body>
+</html>

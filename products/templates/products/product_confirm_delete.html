@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotni o‘chirish — SHOPUZ</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        button, .cancel {
+            display: inline-block;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button {
+            background: #dc3545;
+            color: white;
+        }
+
+        .cancel {
+            background: #6c757d;
+            color: white;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mahsulotni o‘chirish</h1>
+
+        <p>
+            <strong>{{ product.name }}</strong>
+            mahsulotini o‘chirmoqchimisiz?
+        </p>
+
+        <p>Bu amalni qaytarib bo‘lmaydi.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Ha, o‘chirish</button>
+
+            <a href="{% url 'product_list' %}" class="cancel">
+                Bekor qilish
+            </a>
+        </form>
+    </div>
+</body>
+</html>
