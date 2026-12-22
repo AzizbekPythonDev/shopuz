@@ -15,3 +15,9 @@ staticfiles/
 
 # Media rasmlar
 media/
+
+data.json
+
+# Database backup
+*.dump
+*.backup

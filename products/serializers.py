@@ -3,17 +3,7 @@ from .models import Product
 
 
 class ProductSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Product
-
-        fields = [
-            "id",
-            "category",
-            "name",
-            "description",
-            "price",
-            "stock_quantity",
-            "is_active",
-            "created_at",
-        ]
+        fields = '__all__'
+        read_only_fields = ['created_by']

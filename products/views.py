@@ -3,7 +3,19 @@ from products.forms import ProductForm
 from .models import Product
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from .serializers import ProductSerializer
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
 
+
+
+class ProductCreateAPIView(generics.CreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user)
 
 
 def product_list(request):
